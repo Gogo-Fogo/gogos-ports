@@ -108,6 +108,7 @@ button { font: inherit; color: inherit; }
 .hc:active { transform: translate(var(--x, 0), calc(var(--y, 0px) - 8px)) rotate(var(--r, 0deg)) scale(0.97); }
 @media (hover: hover) and (pointer: fine) {
   .hc:hover { z-index: 9; transform: translate(var(--x, 0), calc(var(--y, 0px) - 30px)) rotate(calc(var(--r, 0deg) * 0.4)) scale(1.05); }
+  .hc:hover::before { opacity: .85; }
 }
 .ghost { position: fixed; z-index: 20; pointer-events: none; margin: 0; }
 
@@ -121,11 +122,13 @@ button { font: inherit; color: inherit; }
   background: radial-gradient(closest-side, rgb(255 255 255 / .30), rgb(255 255 255 / .08) 60%, transparent);
   opacity: 0;
   pointer-events: none;
+  transition: opacity 220ms var(--ease-out);
 }
-.hand.hint:not(.is-dealing) .hc:not(.away):not(.enter) { animation: hc-nudge 4.8s var(--ease-out) infinite; animation-delay: calc(1.6s + var(--deal-delay, 0ms) * 4); }
-.hand.hint:not(.is-dealing) .hc:not(.away):not(.enter)::before { animation: hc-glow 4.8s ease-in-out infinite; animation-delay: calc(1.6s + var(--deal-delay, 0ms) * 4); }
-.hand.hint .hc:active, .hand.hint .hc:focus-visible { animation: none; }
-@media (hover: hover) and (pointer: fine) { .hand.hint .hc:hover { animation: none; } }
+.hand.hint:not(.is-dealing) .hc:not(.away):not(.enter):not(:hover):not(:active):not(:focus-visible) { animation: hc-nudge 4.8s var(--ease-out) infinite; animation-delay: calc(1.6s + var(--deal-delay, 0ms) * 4); }
+.hand.hint:not(.is-dealing) .hc:not(.away):not(.enter):not(:hover):not(:active):not(:focus-visible)::before { animation: hc-glow 4.8s ease-in-out infinite; animation-delay: calc(1.6s + var(--deal-delay, 0ms) * 4); }
+/* keyboard focus pops a cartridge out like the mouse does */
+.hc:focus-visible { z-index: 9; transform: translate(var(--x, 0), calc(var(--y, 0px) - 30px)) rotate(calc(var(--r, 0deg) * 0.4)) scale(1.05); }
+.hc:focus-visible::before { opacity: .85; }
 /* every few seconds a soft light sweeps across each label, one card after another */
 .hc .gc-label::after {
   content: "";
