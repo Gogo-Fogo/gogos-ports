@@ -43,7 +43,7 @@
 
   function render(p) {
     const html = `
-      <p class="from">${p.from} game from ${p.year}${p.subtitle ? `. ${p.subtitle}` : ""}</p>
+      <p class="from">${p.from} · ${p.year}${p.subtitle ? `. ${p.subtitle}` : ""}</p>
       <h1>${p.title}</h1>
       <p class="line">${p.details.intro}</p>
       <div class="meta"><span class="state">${p.status}</span><span>${p.progress}</span></div>`;
@@ -73,8 +73,8 @@
       release.textContent = "Download on GitHub";
       $("release-status").textContent = "Public build available.";
     } else if (port.projectUrl) {
-      release.textContent = "Follow this project on GitHub";
-      $("release-status").textContent = "Public build pending.";
+      release.textContent = "Follow on GitHub";
+      $("release-status").textContent = "No public build yet.";
     } else {
       release.textContent = "Follow Gogo-Fogo on GitHub";
       $("release-status").textContent = "Public project page pending.";
