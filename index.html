@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="shared/art.css">
   <link rel="stylesheet" href="shared/cards.css?v=3ds-card7">
   <link rel="stylesheet" href="shared/backdrop.css">
-  <link rel="stylesheet" href="cart-hand.css?v=tools-under-video">
+  <link rel="stylesheet" href="cart-hand.css?v=next-under-video">
   <script src="shared/data.js?v=tools-under-video" defer></script>
   <script src="shared/device.js" defer></script>
   <script src="shared/art.js" defer></script>
@@ -56,6 +56,12 @@
       <h2 id="details-title" tabindex="-1"></h2>
       <div class="details-media">
         <figure class="showcase" id="showcase"></figure>
+        <aside class="availability">
+          <h3>What’s next</h3>
+          <p id="next"></p>
+          <p class="release-status" id="release-status"></p>
+          <a class="release-link" id="release-link"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><use href="#github-mark"></use></svg><span id="release-label"></span></a>
+        </aside>
         <div class="tools" id="tools-block" hidden>
           <h3>Tools used</h3>
           <ul id="tools"></ul>
@@ -73,12 +79,6 @@
             <ul id="credits"></ul>
           </div>
         </div>
-        <aside class="availability">
-          <h3>What’s next</h3>
-          <p id="next"></p>
-          <p class="release-status" id="release-status"></p>
-          <a class="release-link" id="release-link"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><use href="#github-mark"></use></svg><span id="release-label"></span></a>
-        </aside>
       </div>
     </section>
   </main>

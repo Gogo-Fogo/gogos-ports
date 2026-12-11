@@ -126,6 +126,7 @@ button { font: inherit; color: inherit; }
 .details p { margin: 10px 0 0; color: var(--muted); }
 .details-media { min-width: 0; }
 .details-media .tools { margin: 24px 0 0; }
+.details-media .availability { margin: 24px 0 0; }
 .showcase { min-width: 0; margin: 0; }
 .showcase video, .showcase img, .showcase iframe {
   display: block;
