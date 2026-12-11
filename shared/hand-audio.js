@@ -22,6 +22,7 @@
     let ready = false;
     let greeted = false;
     let musicBlocked = false;
+    const label = button.querySelector(".sound-label");
 
     function tone(frequency, delay, duration, loudness, end = frequency, type = "sine") {
       const time = context.currentTime + delay;
@@ -42,6 +43,10 @@
       const audible = enabled && !musicBlocked && (context?.state === "running" || !music.paused);
       button.setAttribute("aria-pressed", String(Boolean(audible)));
       button.title = audible ? "Mute site sound" : "Enable site sound";
+      // The browser blocked the music until the visitor clicks: say so on the button.
+      const waiting = enabled && musicBlocked;
+      button.classList.toggle("is-waiting", waiting);
+      if (label) label.textContent = waiting ? "Click for sound" : "Sound";
     }
 
     function playMusic() {
