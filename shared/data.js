@@ -22,7 +22,8 @@ window.PORTS = [
     need: "Your own US UMD, UCUS-98711 v1.00",
     details: {
       intro: "The face buttons are the four drums. The march is on the top screen, with the beat indicator below.",
-      showcase: "Mission 4 and Patapolis",
+      youtube: "D2_YirYnTB8",
+      showcase: "Patapon on New 3DS — A Sneak Peek",
       milestones: [
         ["30 FPS target", "I’m keeping the original PSP frame rate and tuning drum timing on the XL."],
         ["Patapolis", "Use the touchscreen to move around the village. The 3D slider switches between stereo and wide 2D."],

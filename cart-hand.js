@@ -59,7 +59,14 @@
     render(port);
     $("details-title").textContent = `${port.title} on 3DS`;
     const media = `assets/media/${port.id}/top`;
-    $("showcase").innerHTML = `
+    const videoId = port.details.youtube;
+    $("showcase").innerHTML = videoId ? `
+      <iframe src="https://www.youtube-nocookie.com/embed/${videoId}"
+        title="${port.details.showcase}" loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+      <figcaption><a href="https://www.youtube.com/watch?v=${videoId}">Watch on YouTube</a>
+        <span class="capture-platform">New 3DS XL</span></figcaption>` : `
       ${port.details.still
         ? `<img src="${media}.jpg" alt="${port.details.still}" loading="lazy" width="800" height="480">`
         : `<video src="${media}.mp4" poster="${media}.jpg" preload="none" controls playsinline aria-label="${port.title} gameplay"></video>`}

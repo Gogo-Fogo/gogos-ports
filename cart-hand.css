@@ -125,7 +125,7 @@ button { font: inherit; color: inherit; }
 .details h2 { grid-column: 1 / -1; margin: 0; font-size: clamp(30px, 3.4vw, 48px); line-height: 1.05; font-weight: 800; letter-spacing: -.035em; }
 .details p { margin: 10px 0 0; color: var(--muted); }
 .showcase { min-width: 0; margin: 0; }
-.showcase video, .showcase img {
+.showcase video, .showcase img, .showcase iframe {
   display: block;
   width: 100%;
   aspect-ratio: 5 / 3;
@@ -134,6 +134,8 @@ button { font: inherit; color: inherit; }
   background: #000;
   object-fit: contain;
 }
+.showcase iframe { aspect-ratio: 16 / 9; min-height: 200px; }
+.showcase figcaption a { color: var(--text); text-underline-offset: .14em; }
 .showcase figcaption { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; color: var(--muted); font-size: 14px; }
 .capture-platform { flex: none; }
 .milestones { margin: 0 0 20px; }
