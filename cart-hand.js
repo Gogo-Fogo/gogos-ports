@@ -74,9 +74,9 @@
     $("milestones").innerHTML = port.details.milestones.map(([title, fact]) =>
       `<div><dt>${title}</dt><dd>${fact}</dd></div>`).join("");
     $("next").textContent = port.details.next;
-    const developmentNote = $("development-note");
-    developmentNote.textContent = port.details.developmentNote || "";
-    developmentNote.hidden = !port.details.developmentNote;
+    const tools = port.details.tools || [];
+    $("tools").innerHTML = tools.map((tool) => `<li>${tool}</li>`).join("");
+    $("tools-block").hidden = !tools.length;
     const release = $("release-link");
     const releaseLabel = $("release-label");
     release.href = port.releaseUrl || port.projectUrl || document.querySelector(".github").href;

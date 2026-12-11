@@ -22,7 +22,7 @@ window.PORTS = [
     need: "Your own US UMD, UCUS-98711 v1.00",
     details: {
       intro: "The face buttons are the four drums. The march is on the top screen, with the beat indicator below.",
-      developmentNote: "I used AI tools to help develop this port.",
+      tools: ["PSP static recompiler (MIPS to C)", "devkitARM, libctru and citro3d", "Ghidra", "Azahar", "AI-assisted pipeline with Claude Code"],
       youtube: "D2_YirYnTB8",
       showcase: "Patapon on New 3DS — A Sneak Peek",
       milestones: [
@@ -53,6 +53,7 @@ window.PORTS = [
     need: "Your own Neighbours from Hell Compilation on Steam",
     details: {
       intro: "Woody sets up pranks while the neighbour is out of the room. On 3DS, you move with the Circle Pad and keep your items on the touchscreen.",
+      tools: ["devkitARM, libctru, citro2d and citro3d", "Ghidra", "Azahar", "AI-assisted pipeline with Claude Code"],
       youtube: "M2wVoIMbH0w",
       showcase: "Neighbours from Hell on New 3DS XL",
       milestones: [
@@ -83,6 +84,7 @@ window.PORTS = [
     need: "Your own retail PC copy of Spore",
     details: {
       intro: "Start as a herbivore or carnivore, then spend the DNA you collect on new parts.",
+      tools: ["Model and animation converter for the PC data", "devkitARM, libctru and citro3d", "Ghidra", "Azahar", "AI-assisted pipeline"],
       youtube: "QZuwGS53K_0",
       showcase: "Spore on New 3DS XL | Cell Stage",
       milestones: [
@@ -115,6 +117,7 @@ window.PORTS = [
     need: "Your own Japanese disc and the NA2 Evolution R27 patch",
     details: {
       intro: "I’m porting I - B’s NA2 Evolution mod for the PS2 game Narutimate Accel 2. The build reaches Free Battle in Azahar.",
+      tools: ["NA2-Recomp PS2 runtime", "devkitARM, libctru and citro3d", "Ghidra", "Azahar", "AI-assisted pipeline with Claude Code"],
       showcase: "Naruto vs. Naruto in English R27",
       milestones: [
         ["Fight timing", "I ran the same Portuguese R27 fight opening on PC and in Azahar. The timer and both health bars matched at five sampled checkpoints."],

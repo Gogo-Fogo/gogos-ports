@@ -1,49 +1,54 @@
-/* A 3DS-style game card (35 x 33 mm) with the port's label. Scales with its width. */
+/* A 3DS-style game card, traced from photos of real cards. The outline is an SVG
+   in shared/cards.js; the label is a white sticker with a top strip, the port's art
+   across its full width and a product-code line. */
 .gc {
   position: relative;
   display: block;
   width: 100%;
-  aspect-ratio: 35 / 33;
+  aspect-ratio: 1;
   container-type: inline-size;
-  filter: drop-shadow(0 6cqi 9cqi rgb(0 0 0 / 0.45));
+  filter: drop-shadow(0 4cqi 7cqi rgb(0 0 0 / 0.5));
 }
-.gc-shell {
-  position: absolute;
-  inset: 0;
-  border-radius: 6cqi 6cqi 8cqi 8cqi;
-  clip-path: polygon(0 0, 84% 0, 100% 13%, 100% 100%, 0 100%);
-  background: linear-gradient(180deg, #34363b, #1e1f23 60%, #191a1d);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14);
-}
-/* grip ridges along the top */
-.gc-shell::before {
-  content: "";
-  position: absolute;
-  left: 8%;
-  right: 22%;
-  top: 4.5%;
-  height: 6%;
-  border-radius: 2px;
-  background: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.12) 0 1px, transparent 1px 3.6cqi);
-}
+.gc-shell { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .gc-label {
   position: absolute;
-  left: 7%;
-  right: 7%;
-  top: 15%;
-  bottom: 9%;
+  left: 8.3%;
+  right: 14.2%;
+  top: 7.9%;
+  bottom: 8.9%;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
-  border-radius: 3.5cqi;
+  border-radius: 2.4cqi;
+  background: #fbfbf9;
   box-shadow: 0 0 0 1px rgb(0 0 0 / 0.5);
 }
-.gc-label .pa-logo { max-width: 84%; max-height: 50%; }
-.gc-num {
-  position: absolute;
-  right: 9%;
-  top: 3.4%;
-  font-size: max(8px, 6.4cqi);
-  font-weight: 800;
+.gc-strip, .gc-code {
+  display: flex;
+  align-items: center;
+  flex: none;
+  color: #1f2024;
   line-height: 1;
-  font-variant-numeric: tabular-nums;
-  color: rgb(255 255 255 / 0.45);
+  white-space: nowrap;
+}
+.gc-strip {
+  justify-content: space-between;
+  height: 18%;
+  padding: 0 6%;
+  border-bottom: 1px solid rgb(0 0 0 / 0.14);
+  font-size: max(6px, 5.4cqi);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+.gc-strip b { font-weight: 800; letter-spacing: 0.02em; }
+.gc-num { color: #8a8b90; font-weight: 700; font-variant-numeric: tabular-nums; }
+.gc-art { position: relative; flex: 1; overflow: hidden; }
+.gc-art .pa-logo { max-width: 84%; max-height: 50%; }
+.gc-code {
+  justify-content: center;
+  height: 11%;
+  font-size: max(5px, 4.6cqi);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
 }
