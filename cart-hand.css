@@ -69,9 +69,6 @@ button { font: inherit; color: inherit; }
   background: rgb(0 0 0 / .2); color: var(--text); cursor: pointer;
 }
 .sound[hidden] { display: none; }
-.sound.is-waiting { border-color: rgb(255 255 255 / .5); color: var(--text); animation: sound-call 1.6s var(--ease-in-out) infinite; }
-@keyframes sound-call { 50% { box-shadow: 0 0 0 6px rgb(255 255 255 / .12); } }
-@media (prefers-reduced-motion: reduce) { .sound.is-waiting { animation: none; } }
 .sound svg { width: 17px; height: 17px; flex: none; }
 .sound[aria-pressed="false"] .sound-waves, .sound[aria-pressed="true"] .sound-off { display: none; }
 .copy { transition: opacity 160ms var(--ease-out), transform 240ms var(--ease-out); text-shadow: 0 2px 12px rgb(0 0 0 / 0.45); }
