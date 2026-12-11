@@ -52,7 +52,8 @@ window.PORTS = [
     need: "Your own Neighbours from Hell Compilation on Steam",
     details: {
       intro: "Woody sets up pranks while the neighbour is out of the room. On 3DS, you move with the Circle Pad and keep your items on the touchscreen.",
-      showcase: "The First Trick",
+      youtube: "M2wVoIMbH0w",
+      showcase: "Neighbours from Hell on New 3DS XL",
       milestones: [
         ["First episode", "All four pranks landed in one Azahar run. The saved result unlocked TV Afternoon."],
         ["Doorways and stairs", "Hold the Circle Pad to walk through side doors. Flick it up or down to take the stairs."],
