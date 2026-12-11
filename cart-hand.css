@@ -111,6 +111,46 @@ button { font: inherit; color: inherit; }
 }
 .ghost { position: fixed; z-index: 20; pointer-events: none; margin: 0; }
 
+/* until the visitor picks a cartridge, the hand gently invites a tap: each card lifts in turn with a soft glow */
+.hc::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -14%;
+  border-radius: 30%;
+  background: radial-gradient(closest-side, rgb(255 255 255 / .30), rgb(255 255 255 / .08) 60%, transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+.hand.hint:not(.is-dealing) .hc:not(.away):not(.enter) { animation: hc-nudge 4.8s var(--ease-out) infinite; animation-delay: calc(1.6s + var(--deal-delay, 0ms) * 4); }
+.hand.hint:not(.is-dealing) .hc:not(.away):not(.enter)::before { animation: hc-glow 4.8s ease-in-out infinite; animation-delay: calc(1.6s + var(--deal-delay, 0ms) * 4); }
+.hand.hint .hc:active, .hand.hint .hc:focus-visible { animation: none; }
+@media (hover: hover) and (pointer: fine) { .hand.hint .hc:hover { animation: none; } }
+/* every few seconds a soft light sweeps across each label, one card after another */
+.hc .gc-label::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 36%, rgb(255 255 255 / .34) 48%, rgb(255 255 255 / .10) 55%, transparent 64%);
+  transform: translateX(-130%);
+  animation: gc-shine 7.5s ease-in-out infinite;
+  animation-delay: calc(2.2s + var(--deal-delay, 0ms) * 10);
+  pointer-events: none;
+}
+@keyframes gc-shine {
+  0%, 84% { transform: translateX(-130%); }
+  100% { transform: translateX(130%); }
+}
+@keyframes hc-nudge {
+  0%, 62%, 100% { transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--r, 0deg)); }
+  72% { transform: translate(var(--x, 0), calc(var(--y, 0px) - 12px)) rotate(calc(var(--r, 0deg) * .6)); }
+  84% { transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--r, 0deg)); }
+}
+@keyframes hc-glow {
+  0%, 56%, 96%, 100% { opacity: 0; }
+  72% { opacity: 1; }
+}
+
 /* console on the left */
 .stage { position: relative; display: grid; justify-items: center; }
 #device { width: min(42vw, 520px, max(295px, calc((100vh - 174px) * .922))); width: min(42vw, 520px, max(295px, calc((100svh - 174px) * .922))); }
@@ -220,4 +260,6 @@ button { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 1ms !important; scroll-behavior: auto !important; }
   .hand.is-dealing .hc:not(.away) { animation: none; }
+  .hand.hint .hc:not(.away):not(.enter) { animation: none; }
+  .hc .gc-label::after { animation: none; }
 }

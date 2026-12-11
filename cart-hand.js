@@ -13,14 +13,19 @@
   hand.innerHTML = ports.map((p, i) =>
     `<button class="hc" type="button" data-i="${i}" aria-label="Put ${p.title} in the console">${Cards.face(p, i)}</button>`).join("");
   const cards = [...hand.children];
+  // Invite a tap until the visitor has picked a cartridge once.
+  const store = (() => { try { return window.localStorage; } catch { return null; } })();
+  if (!store?.getItem("gp-picked")) hand.classList.add("hint");
+  const picked = () => { hand.classList.remove("hint"); try { store?.setItem("gp-picked", "1"); } catch {} };
   hand.addEventListener("click", (e) => {
     const b = e.target.closest(".hc");
-    if (b) insert(Number(b.dataset.i), e.detail > 0);
+    if (b) { picked(); insert(Number(b.dataset.i), e.detail > 0); }
   });
   document.addEventListener("keydown", (e) => {
     const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
     if (d && hand.contains(e.target)) {
       e.preventDefault();
+      picked();
       insert((index + d + ports.length) % ports.length, false);
     }
   });
