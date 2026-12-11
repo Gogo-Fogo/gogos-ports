@@ -146,6 +146,12 @@ button { font: inherit; color: inherit; }
 .availability { padding: clamp(18px, 3vw, 28px); border: 1px solid var(--line); border-radius: 16px; background: rgb(255 255 255 / .035); }
 .availability h3 { margin: 0; font-size: 20px; }
 .availability .release-status { margin-top: 24px; font-size: 14px; }
+.design { margin-bottom: 24px; }
+.design h3 { margin: 4px 0 10px; font-size: 16px; }
+.design ul { margin: 0; padding: 0; list-style: none; }
+.design li { padding: 10px 0; color: var(--muted); }
+.design li + li { border-top: 1px solid var(--line); }
+.design strong { color: var(--text); }
 .tools { margin-bottom: 24px; }
 .tools h3 { margin: 4px 0 10px; font-size: 16px; }
 .tools ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }

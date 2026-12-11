@@ -22,6 +22,12 @@ window.PORTS = [
     need: "Your own US UMD, UCUS-98711 v1.00",
     details: {
       intro: "The face buttons are the four drums. The march is on the top screen, with the beat indicator below.",
+      design: [
+        ["Why 30 FPS", "Patapon counts beats in game frames, not seconds. At 30 FPS the drums land on the music. Any drop slows the whole rhythm with it, and 60 FPS would play it twice as fast. Holding 30 is about timing, not looks."],
+        ["Audio paced by the DSP", "Music, drums and chants are the PSP’s SAS voices. The port mixes them and queues them to NDSP at 44.1 kHz in 512-frame buffers, and the DSP sets the pace. That removed 0.1 s of latency that built up when the game ran ahead of the audio."],
+        ["Cheap calls on the ARM11", "Every recompiled PSP call used to go through a hash-map lookup. A power-of-two table with linear probing replaced it, because the 804 MHz ARM11 pays for every library call on that path."],
+        ["3D that keeps the beat readable", "Stereo depth comes from each draw’s view-space depth. The drum prompts stay at screen depth. With the 3D slider down, the top screen switches to the 800-pixel wide mode."],
+      ],
       tools: ["PSP static recompiler (Allegrex to C)", "devkitARM, libctru and citro3d", "picasso and tex3ds", "makerom and bannertool", "Ghidra", "PPSSPP for reference runs", "Azahar and New 3DS XL", "AI-assisted pipeline with Claude Code"],
       credits: [
         ["psprecomp", "https://github.com/wizardengineer/psprecomp", "wizardengineer’s PSP static recompiler. This port adds a 3DS backend and patches on top of it."],
@@ -31,7 +37,6 @@ window.PORTS = [
       youtube: "D2_YirYnTB8",
       showcase: "Patapon on New 3DS — A Sneak Peek",
       milestones: [
-        ["30 FPS target", "I’m targeting the PSP original’s 30 FPS and tuning drum timing on the XL."],
         ["Patapolis", "Use the touchscreen to move around the village. The 3D slider switches between stereo and wide 2D."],
       ],
       next: "I’m finishing the first game before starting Patapon 2. Patapon 3 is a possibility after that.",
@@ -58,6 +63,12 @@ window.PORTS = [
     need: "Your own Neighbours from Hell Compilation on Steam",
     details: {
       intro: "Woody sets up pranks while the neighbour is out of the room. On 3DS, you move with the Circle Pad and keep your items on the touchscreen.",
+      design: [
+        ["A native runtime instead of x86 emulation", "The PC game draws every frame in x86 software at 800×600. Translating it would run that pixel pipeline on an 804 MHz ARM11 and still need a downscale and a Miles audio shim. A native ARM runtime replays the original rooms from converted Steam data instead, drawn on the GPU with citro2d."],
+        ["Art sized for the top screen", "The converter scales the original artwork by 0.4 into 16-bit texture atlases. The viewer reports each atlas’s linear-memory cost, so every room is checked against the memory budget."],
+        ["One job per screen", "The room stays on top. The neighbour, timer, score and inventory move to the touchscreen. During a prank reaction, the top screen cuts to the neighbour and the episode clock pauses."],
+        ["Doors you can tap", "Each door’s artwork defines its touch area, and paired hotspots decide where Woody walks to and where he comes out."],
+      ],
       tools: ["devkitARM, libctru, citro2d and citro3d", "tex3ds", "makerom and bannertool", "Ghidra", "Converter for the Steam release’s data", "Azahar and New 3DS XL", "AI-assisted pipeline with Claude Code"],
       credits: [
         ["OpenNFH", "https://github.com/Spaydis/OpenNFH", "Spaydis’s clean-room runtime, used as a behaviour reference. No code is shared."],
@@ -94,6 +105,12 @@ window.PORTS = [
     need: "Your own retail PC copy of Spore",
     details: {
       intro: "Start as a herbivore or carnivore, then spend the DNA you collect on new parts.",
+      design: [
+        ["Clean-room and data-driven", "No Spore code is used. The engine reads meshes, textures and animations converted from your own PC copy. A parity build fails when a required original asset is missing, so stand-in content can’t slip in."],
+        ["A fixed memory budget", "The New 3DS gives an app about 124–178 MB. Every linear allocation is tracked, and the texture cache flushes or falls back to VRAM when space runs short."],
+        ["The lower screen redraws only when needed", "The touchscreen has no depth buffer and throttles its redraws, which leaves GPU time for the stereo top screen."],
+        ["Built for the stylus", "The Cell Editor lives on the touchscreen, with part placement, mirroring, rotation and scaling, paint and undo. The target for Cell Stage is 60 FPS in stereoscopic 3D."],
+      ],
       tools: ["devkitARM, libctru and citro3d", "picasso and tex3ds", "makerom and bannertool", "Ghidra", "Model and animation converter for the PC data", "Azahar, 3dslink and New 3DS XL", "AI-assisted pipeline"],
       youtube: "QZuwGS53K_0",
       showcase: "Spore on New 3DS XL | Cell Stage",
@@ -127,6 +144,12 @@ window.PORTS = [
     need: "Your own Japanese disc and the NA2 Evolution R27 patch",
     details: {
       intro: "I’m porting I - B’s NA2 Evolution mod for the PS2 game Narutimate Accel 2. The build reaches Free Battle in Azahar.",
+      design: [
+        ["Recompiled, not emulated", "NA2-Recomp translates the PS2’s Emotion Engine code to C ahead of time, and this port compiles that C for the ARM11. The mod’s PC build has 69.5 MB of x64 code, which suggests 60–100 MB of ARM code, so the port needs the New 3DS’s 178 MB memory mode."],
+        ["Checked against PC", "Scripted input drives the same fight on PC and in Azahar. The timer and both health bars matched at every sampled checkpoint."],
+        ["Why a PICA200 renderer", "The software GS renderer recreates the PS2’s graphics chip on the CPU. About 70% of NA2-Recomp’s cost on PC is that graphics path. Moving it to the 3DS GPU, with skinning in a PICA200 vertex shader and GS blending mapped onto PICA blend modes, is the main route to playable speed."],
+        ["An honest target", "15–20 FPS is the realistic expectation after the renderer work. 30 FPS depends on battle logic fitting in about 1.2 ARM11 cores, which the XL benchmarks will decide."],
+      ],
       tools: ["NA2-Recomp PS2 runtime", "devkitARM, libctru and citro3d", "picasso and tex3ds", "makerom and bannertool", "Ghidra", "PCSX2 and Azahar side by side", "AI-assisted pipeline with Claude Code"],
       credits: [
         ["NA2 Evolution", "https://na2evolution.com/", "I - B’s mod for Narutimate Accel 2. This port runs its R27 build."],

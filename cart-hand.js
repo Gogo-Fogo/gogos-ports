@@ -94,6 +94,9 @@
     $("milestones").innerHTML = port.details.milestones.map(([title, fact]) =>
       `<div><dt>${title}</dt><dd>${fact}</dd></div>`).join("");
     $("next").textContent = port.details.next;
+    const design = port.details.design || [];
+    $("design").innerHTML = design.map(([title, text]) => `<li><strong>${title}.</strong> ${text}</li>`).join("");
+    $("design-block").hidden = !design.length;
     const tools = port.details.tools || [];
     $("tools").innerHTML = tools.map((tool) => `<li>${linkTools(tool)}</li>`).join("");
     $("tools-block").hidden = !tools.length;
