@@ -77,6 +77,10 @@
     const tools = port.details.tools || [];
     $("tools").innerHTML = tools.map((tool) => `<li>${tool}</li>`).join("");
     $("tools-block").hidden = !tools.length;
+    const credits = port.details.credits || [];
+    $("credits").innerHTML = credits.map(([name, url, note]) =>
+      `<li><a href="${url}">${name}</a> <span>${note}</span></li>`).join("");
+    $("credits-block").hidden = !credits.length;
     const release = $("release-link");
     const releaseLabel = $("release-label");
     release.href = port.releaseUrl || port.projectUrl || document.querySelector(".github").href;

@@ -23,6 +23,11 @@ window.PORTS = [
     details: {
       intro: "The face buttons are the four drums. The march is on the top screen, with the beat indicator below.",
       tools: ["PSP static recompiler (Allegrex to C)", "devkitARM, libctru and citro3d", "picasso and tex3ds", "makerom and bannertool", "Ghidra", "PPSSPP for reference runs", "Azahar and New 3DS XL", "AI-assisted pipeline with Claude Code"],
+      credits: [
+        ["psprecomp", "https://github.com/wizardengineer/psprecomp", "wizardengineer’s PSP static recompiler. This port adds a 3DS backend and patches on top of it."],
+        ["P3P3DS", "https://github.com/endercodezz/P3P3DS", "endercodezz’s Persona 3 Portable port, a reference for a recompiled PSP game on New 3DS."],
+        ["PPSSPP", "https://www.ppsspp.org/", "Reference runs for frame order, input and graphics."],
+      ],
       youtube: "D2_YirYnTB8",
       showcase: "Patapon on New 3DS — A Sneak Peek",
       milestones: [
@@ -54,6 +59,11 @@ window.PORTS = [
     details: {
       intro: "Woody sets up pranks while the neighbour is out of the room. On 3DS, you move with the Circle Pad and keep your items on the touchscreen.",
       tools: ["devkitARM, libctru, citro2d and citro3d", "tex3ds", "makerom and bannertool", "Ghidra", "Converter for the Steam release’s data", "Azahar and New 3DS XL", "AI-assisted pipeline with Claude Code"],
+      credits: [
+        ["OpenNFH", "https://github.com/Spaydis/OpenNFH", "Spaydis’s clean-room runtime, used as a behaviour reference. No code is shared."],
+        ["Neighbours from Hell PSP", "https://github.com/dntrnk/Neighbours-from-Hell-PSP", "dntrnk’s PSP recreation, used as a lead. No code or assets are shared."],
+        ["NFH Archiver", "https://github.com/darkn-ess/NFH-archiver", "darkn-ess’s tool for the game’s .bnd archives."],
+      ],
       youtube: "M2wVoIMbH0w",
       showcase: "Neighbours from Hell on New 3DS XL",
       milestones: [
@@ -118,6 +128,11 @@ window.PORTS = [
     details: {
       intro: "I’m porting I - B’s NA2 Evolution mod for the PS2 game Narutimate Accel 2. The build reaches Free Battle in Azahar.",
       tools: ["NA2-Recomp PS2 runtime", "devkitARM, libctru and citro3d", "picasso and tex3ds", "makerom and bannertool", "Ghidra", "PCSX2 and Azahar side by side", "AI-assisted pipeline with Claude Code"],
+      credits: [
+        ["NA2 Evolution", "https://na2evolution.com/", "I - B’s mod for Narutimate Accel 2. This port runs its R27 build."],
+        ["ps2-web-recomp", "https://github.com/snuri00/ps2-web-recomp", "snuri00’s PS2 static recompiler, which the mod’s PC build NA2-Recomp is built on."],
+        ["Naruto_recomp", "https://github.com/bosco270/Naruto_recomp", "bosco270’s earlier recompilation of the PAL game."],
+      ],
       showcase: "Naruto vs. Naruto in English R27",
       milestones: [
         ["Fight timing", "I ran the same Portuguese R27 fight opening on PC and in Azahar. The timer and both health bars matched at five sampled checkpoints."],
