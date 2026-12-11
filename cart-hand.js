@@ -53,6 +53,26 @@
     setTimeout(() => { copy.innerHTML = html; copy.classList.remove("out"); }, 80);
   }
 
+  // Project pages for the tools named in each port's list; matching names become links.
+  const toolLinks = {
+    devkitARM: "https://devkitpro.org/",
+    libctru: "https://github.com/devkitPro/libctru",
+    citro2d: "https://github.com/devkitPro/citro2d",
+    citro3d: "https://github.com/devkitPro/citro3d",
+    picasso: "https://github.com/devkitPro/picasso",
+    tex3ds: "https://github.com/devkitPro/tex3ds",
+    makerom: "https://github.com/3DSGuy/Project_CTR",
+    bannertool: "https://github.com/carstene1ns/3ds-bannertool",
+    "3dslink": "https://github.com/devkitPro/3dstools",
+    Ghidra: "https://ghidra-sre.org/",
+    Azahar: "https://azahar-emu.org/",
+    PPSSPP: "https://www.ppsspp.org/",
+    PCSX2: "https://pcsx2.net/",
+    "Claude Code": "https://claude.com/claude-code",
+  };
+  const toolPattern = new RegExp(`(${Object.keys(toolLinks).join("|")})`, "g");
+  const linkTools = (text) => text.replace(toolPattern, (name) => `<a href="${toolLinks[name]}">${name}</a>`);
+
   function showPort(port) {
     document.documentElement.style.setProperty("--accent", port.accent);
     document.title = `${port.title} · Gogo's Ports`;
@@ -75,7 +95,7 @@
       `<div><dt>${title}</dt><dd>${fact}</dd></div>`).join("");
     $("next").textContent = port.details.next;
     const tools = port.details.tools || [];
-    $("tools").innerHTML = tools.map((tool) => `<li>${tool}</li>`).join("");
+    $("tools").innerHTML = tools.map((tool) => `<li>${linkTools(tool)}</li>`).join("");
     $("tools-block").hidden = !tools.length;
     const credits = port.details.credits || [];
     $("credits").innerHTML = credits.map(([name, url, note]) =>

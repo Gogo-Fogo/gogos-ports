@@ -150,6 +150,7 @@ button { font: inherit; color: inherit; }
 .tools h3 { margin: 4px 0 10px; font-size: 16px; }
 .tools ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .tools li { padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 13px; }
+.tools a { color: var(--text); text-underline-offset: .14em; }
 .credits { margin-bottom: 24px; }
 .credits h3 { margin: 4px 0 10px; font-size: 16px; }
 .credits ul { margin: 0; padding: 0; list-style: none; }
