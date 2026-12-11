@@ -79,7 +79,7 @@ window.PORTS = [
     how: "A clean-room engine for the 3DS, fed by a converter for the PC game's own models and animations.",
     need: "Your own retail PC copy of Spore",
     details: {
-      intro: "I started with Cell Stage and moved the Cell Editor’s part palette to the touch screen.",
+      intro: "The plan is to bring all five stages to New 3DS. For now, I’m getting Cell Stage as close to the PC original as possible.",
       showcase: "Swimming in Cell Stage and building in the Cell Editor",
       milestones: [
         ["Build from the original 12-part palette", "A filter mouth eats plants. A jaw bites other cells. A proboscis latches on and feeds."],
