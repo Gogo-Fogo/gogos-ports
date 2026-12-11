@@ -11,7 +11,8 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+a, button, .hc { -webkit-tap-highlight-color: transparent; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.55 "Bricolage Grotesque", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 img { display: block; max-width: 100%; }
 main { overflow-x: clip; }
@@ -20,7 +21,7 @@ button { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
 
 .hd { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding: 24px var(--gut); }
-.wm { font-weight: 800; font-size: 18px; letter-spacing: -0.01em; text-decoration: none; }
+.wm { font-weight: 800; font-size: 18px; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; }
 .hd nav { display: flex; align-items: center; gap: clamp(12px, 2vw, 26px); font-weight: 500; font-size: 15px; }
 .hd nav a { color: var(--muted); text-decoration: none; transition: color 160ms var(--ease-out); }
 .github { display: inline-flex; align-items: center; gap: 7px; }
@@ -37,6 +38,7 @@ button { font: inherit; color: inherit; }
   align-items: center;
   gap: clamp(48px, 7vw, 112px);
   max-width: 1440px;
+  min-height: calc(100vh - 80px);
   min-height: calc(100svh - 80px);
   margin: 0 auto;
   padding: 18px var(--gut) 60px;
@@ -111,7 +113,7 @@ button { font: inherit; color: inherit; }
 
 /* console on the left */
 .stage { position: relative; display: grid; justify-items: center; }
-#device { width: min(42vw, 520px, max(295px, calc((100svh - 174px) * .922))); }
+#device { width: min(42vw, 520px, max(295px, calc((100vh - 174px) * .922))); width: min(42vw, 520px, max(295px, calc((100svh - 174px) * .922))); }
 
 .details {
   display: grid;
@@ -195,11 +197,16 @@ button { font: inherit; color: inherit; }
   .deck .hand { order: -1; justify-self: center; }
   .hd { padding-block: 16px; }
 }
+/* phones held sideways: fit the whole console in the short screen */
+@media (max-width: 1000px) and (orientation: landscape) and (max-height: 500px) {
+  #device { width: min(calc(100vw - 2 * var(--gut)), 470px, calc((100vh - 24px) * .922)); }
+}
 @media (max-width: 700px) {
   .details { grid-template-columns: 1fr; width: min(100%, calc(470px + 2 * var(--gut))); }
   .design ul { grid-template-columns: 1fr; }
 }
 @media (max-width: 475px) {
+  .hd { gap: 10px; }
   .hd nav { gap: 10px; font-size: 13px; }
   .hd nav a { padding-block: 10px; white-space: nowrap; }
   .wm { font-size: 16px; }

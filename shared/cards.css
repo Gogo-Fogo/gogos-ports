@@ -35,6 +35,7 @@
   height: 18%;
   padding: 0 6%;
   border-bottom: 1px solid rgb(0 0 0 / 0.14);
+  font-size: 9px;
   font-size: max(6px, 5.4cqi);
   font-weight: 500;
   letter-spacing: 0.08em;
