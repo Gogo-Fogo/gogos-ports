@@ -114,8 +114,18 @@
     function activate(event) {
       if (!button.contains(event.target)) unlock();
     }
-    document.addEventListener("click", activate);
-    document.addEventListener("keydown", activate);
+    // Browsers allow sound only after a click, tap or key press. Moving the mouse or scrolling cannot unlock it,
+    // but it retries in case this visit is already allowed (for example after an earlier click on the site).
+    let lastRetry = 0;
+    function retry() {
+      if (!enabled || !ready || !music.paused || Date.now() - lastRetry < 1000) return;
+      lastRetry = Date.now();
+      unlock();
+    }
+    for (const type of ["pointerdown", "click", "keydown", "touchend"])
+      document.addEventListener(type, activate, { capture: true, passive: true });
+    for (const type of ["pointermove", "wheel", "scroll"])
+      window.addEventListener(type, retry, { capture: true, passive: true });
     document.addEventListener("visibilitychange", () => {
       playMusic();
       syncEffects();

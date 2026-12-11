@@ -146,8 +146,11 @@ button { font: inherit; color: inherit; }
 .availability { padding: clamp(18px, 3vw, 28px); border: 1px solid var(--line); border-radius: 16px; background: rgb(255 255 255 / .035); }
 .availability h3 { margin: 0; font-size: 20px; }
 .availability .release-status { margin-top: 24px; font-size: 14px; }
+.development-note { margin: 16px 0 0; color: var(--muted); font-size: 14px; }
 .release-link {
   display: inline-flex;
+  align-items: center;
+  gap: 8px;
   margin-top: 8px;
   padding: 9px 14px;
   border-radius: 8px;
@@ -156,6 +159,7 @@ button { font: inherit; color: inherit; }
   font-weight: 700;
   text-decoration: none;
 }
+.release-link svg { width: 16px; height: 16px; flex: none; }
 .release-link:hover { background: #fff; }
 
 .site-foot {

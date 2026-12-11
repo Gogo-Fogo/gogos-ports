@@ -22,6 +22,7 @@ window.PORTS = [
     need: "Your own US UMD, UCUS-98711 v1.00",
     details: {
       intro: "The face buttons are the four drums. The march is on the top screen, with the beat indicator below.",
+      developmentNote: "I used AI tools to help develop this port.",
       youtube: "D2_YirYnTB8",
       showcase: "Patapon on New 3DS — A Sneak Peek",
       milestones: [
