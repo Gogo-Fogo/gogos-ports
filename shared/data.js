@@ -82,7 +82,8 @@ window.PORTS = [
     need: "Your own retail PC copy of Spore",
     details: {
       intro: "Start as a herbivore or carnivore, then spend the DNA you collect on new parts.",
-      showcase: "Cell Stage and the Cell Editor",
+      youtube: "QZuwGS53K_0",
+      showcase: "Spore on New 3DS XL | Cell Stage",
       milestones: [
         ["Cell Editor", "The PC game’s 12-part palette is on the touchscreen. The top screen shows your cell as you change it."],
         ["Part unlocks", "I’m matching the little gold tokens from the PC game, along with the feeding animations and Call Mate sounds."],
