@@ -80,7 +80,7 @@
       release.textContent = "Download on GitHub";
       $("release-status").textContent = "Public build available.";
     } else if (port.projectUrl) {
-      release.textContent = "Follow on GitHub";
+      release.textContent = "Development notes on GitHub";
       $("release-status").textContent = "No public build yet.";
     } else {
       release.textContent = "Follow Gogo-Fogo on GitHub";
