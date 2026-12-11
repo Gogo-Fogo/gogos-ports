@@ -191,6 +191,8 @@ button { font: inherit; color: inherit; }
   #device { width: min(calc(100vw - 2 * var(--gut)), 470px); }
   .deck { width: min(100%, 470px); justify-self: center; gap: 16px; }
   .hand { --cw: min(25vw, 116px); }
+  /* cartridges right under the console, so switching games is visible without scrolling */
+  .deck .hand { order: -1; justify-self: center; }
   .hd { padding-block: 16px; }
 }
 @media (max-width: 700px) {
@@ -199,13 +201,13 @@ button { font: inherit; color: inherit; }
 }
 @media (max-width: 475px) {
   .hd nav { gap: 10px; font-size: 13px; }
-  .hd nav a[href="#details"] { white-space: nowrap; }
+  .hd nav a { padding-block: 10px; white-space: nowrap; }
   .wm { font-size: 16px; }
   .hero { gap: 18px; }
   .deck { width: min(100%, 326px); }
   #device { width: min(calc(100vw - 2 * var(--gut)), 326px); }
   .details { width: min(100%, calc(326px + 2 * var(--gut))); }
-  .copy .line { margin-top: 12px; }
+  .copy .line { margin-top: 12px; font-size: 17px; }
   .meta { margin-top: 15px; }
 }
 @media (prefers-reduced-motion: reduce) {
