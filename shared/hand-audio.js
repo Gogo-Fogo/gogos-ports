@@ -1,6 +1,11 @@
 (() => {
   const preference = "gogos-ports-sound";
-  const localPreview = location.protocol === "file:" || ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+  const tracks = {
+    patapon: "assets/audio/patapon.mp3",
+    neighbours: "assets/audio/neighbours.mp3",
+    spore: "assets/audio/spore.mp3",
+    naruto: "assets/audio/naruto.mp3",
+  };
 
   window.HandAudio = function (button) {
     let enabled = true;
@@ -13,7 +18,6 @@
     let context;
     let effects;
     let currentPort;
-    let tracks = {};
     let opening = false;
     let ready = false;
     let greeted = false;
@@ -116,8 +120,6 @@
       playMusic();
       syncEffects();
     });
-
-
     return {
       open() { opening = true; unlock(); },
       start() { ready = true; playMusic(); },
