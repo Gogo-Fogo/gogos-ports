@@ -1,6 +1,6 @@
 /* A 3DS-style game card, traced from photos of real cards. The outline is an SVG
-   in shared/cards.js; the label is a white sticker with a top strip, the port's art
-   across its full width and a product-code line. */
+   in shared/cards.js; the label is a white sticker, cut at the lower left like the real one,
+   with a top strip over the port's art. */
 .gc {
   position: relative;
   display: block;
@@ -20,19 +20,18 @@
   flex-direction: column;
   overflow: hidden;
   border-radius: 2.4cqi;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 6cqi 100%, 0 calc(100% - 6cqi));
   background: #fbfbf9;
   box-shadow: 0 0 0 1px rgb(0 0 0 / 0.5);
 }
-.gc-strip, .gc-code {
+.gc-strip {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   flex: none;
   color: #1f2024;
   line-height: 1;
   white-space: nowrap;
-}
-.gc-strip {
-  justify-content: space-between;
   height: 18%;
   padding: 0 6%;
   border-bottom: 1px solid rgb(0 0 0 / 0.14);
@@ -44,11 +43,3 @@
 .gc-num { color: #8a8b90; font-weight: 700; font-variant-numeric: tabular-nums; }
 .gc-art { position: relative; flex: 1; overflow: hidden; }
 .gc-art .pa-logo { max-width: 84%; max-height: 50%; }
-.gc-code {
-  justify-content: center;
-  height: 11%;
-  font-size: max(5px, 4.6cqi);
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
-}
