@@ -160,7 +160,7 @@ window.PORTS = [
         ["Fight timing", "I ran the same Portuguese R27 fight opening on PC and in Azahar. The timer and both health bars matched at five sampled checkpoints."],
         ["3DS rendering", "The software GS renderer is too slow for real-time play. I’m working on a PICA200 renderer."],
       ],
-      next: "Getting the fighters onto the 3DS GPU, so the first full round on my New 3DS XL runs on real hardware instead of a software renderer.",
+      next: "Moving the fighters from the CPU onto the 3DS GPU, then playing the first full round on my New 3DS XL.",
     },
   },
 ];
