@@ -124,6 +124,8 @@ button { font: inherit; color: inherit; }
 }
 .details h2 { grid-column: 1 / -1; margin: 0; font-size: clamp(30px, 3.4vw, 48px); line-height: 1.05; font-weight: 800; letter-spacing: -.035em; }
 .details p { margin: 10px 0 0; color: var(--muted); }
+.details-media { min-width: 0; }
+.details-media .tools { margin: 24px 0 0; }
 .showcase { min-width: 0; margin: 0; }
 .showcase video, .showcase img, .showcase iframe {
   display: block;

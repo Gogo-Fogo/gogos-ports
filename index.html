@@ -14,8 +14,8 @@
   <link rel="stylesheet" href="shared/art.css">
   <link rel="stylesheet" href="shared/cards.css?v=3ds-card7">
   <link rel="stylesheet" href="shared/backdrop.css">
-  <link rel="stylesheet" href="cart-hand.css?v=design-notes">
-  <script src="shared/data.js?v=design-notes" defer></script>
+  <link rel="stylesheet" href="cart-hand.css?v=tools-under-video">
+  <script src="shared/data.js?v=tools-under-video" defer></script>
   <script src="shared/device.js" defer></script>
   <script src="shared/art.js" defer></script>
   <script src="shared/cards.js?v=3ds-card7" defer></script>
@@ -54,17 +54,19 @@
 
     <section class="details" id="details" aria-labelledby="details-title">
       <h2 id="details-title" tabindex="-1"></h2>
-      <figure class="showcase" id="showcase"></figure>
+      <div class="details-media">
+        <figure class="showcase" id="showcase"></figure>
+        <div class="tools" id="tools-block" hidden>
+          <h3>Tools used</h3>
+          <ul id="tools"></ul>
+        </div>
+      </div>
       <div class="details-copy">
         <div>
           <dl class="milestones" id="milestones"></dl>
           <div class="design" id="design-block" hidden>
             <h3>Design notes</h3>
             <ul id="design"></ul>
-          </div>
-          <div class="tools" id="tools-block" hidden>
-            <h3>Tools used</h3>
-            <ul id="tools"></ul>
           </div>
           <div class="credits" id="credits-block" hidden>
             <h3>Credits</h3>
@@ -77,7 +79,6 @@
           <p class="release-status" id="release-status"></p>
           <a class="release-link" id="release-link"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><use href="#github-mark"></use></svg><span id="release-label"></span></a>
         </aside>
-        <p class="development-note" id="development-note" hidden></p>
       </div>
     </section>
   </main>
