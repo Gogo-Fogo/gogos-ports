@@ -74,16 +74,20 @@
     $("milestones").innerHTML = port.details.milestones.map(([title, fact]) =>
       `<div><dt>${title}</dt><dd>${fact}</dd></div>`).join("");
     $("next").textContent = port.details.next;
+    const developmentNote = $("development-note");
+    developmentNote.textContent = port.details.developmentNote || "";
+    developmentNote.hidden = !port.details.developmentNote;
     const release = $("release-link");
+    const releaseLabel = $("release-label");
     release.href = port.releaseUrl || port.projectUrl || document.querySelector(".github").href;
     if (port.releaseUrl) {
-      release.textContent = "Download on GitHub";
+      releaseLabel.textContent = "Download on GitHub";
       $("release-status").textContent = "Public build available.";
     } else if (port.projectUrl) {
-      release.textContent = "Follow on GitHub";
+      releaseLabel.textContent = "Follow on GitHub";
       $("release-status").textContent = "No public build yet.";
     } else {
-      release.textContent = "Follow Gogo-Fogo on GitHub";
+      releaseLabel.textContent = "Follow Gogo-Fogo on GitHub";
       $("release-status").textContent = "Public project page pending.";
     }
     audio.select(port);
