@@ -1,0 +1,21 @@
+/* Label art. Fills its container; sized with container units. */
+.pa {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  container-type: size;
+}
+.pa::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgb(0 0 0 / 0.35)); pointer-events: none; }
+.pa-logo { position: relative; z-index: 1; max-width: 78%; max-height: 52%; width: auto; height: auto; filter: drop-shadow(0 1.5cqh 3cqh rgb(0 0 0 / 0.55)); }
+.pa-black { background: radial-gradient(70% 80% at 50% 45%, #1d1d1d, #000 75%); }
+.pa-black .pa-logo { max-width: 74%; filter: none; }
+.pa-neighbours { background-position: 72% 30%; }
+.pa-neighbours .pa-logo { max-height: 60%; }
+.pa-spore { background-position: 55% 50%; }
+.pa-naruto { background: radial-gradient(90% 90% at 80% 15%, #ff8a4c, #7a2410 55%, #2a0c07 100%); place-items: end start; }
+.pa-char { position: absolute; right: -8%; bottom: -14%; height: 112%; width: auto; max-width: none; }
+.pa-type { position: relative; z-index: 1; margin: 0 0 7cqh 7cqw; font-weight: 800; font-size: 13cqh; line-height: 0.95; color: #fff; text-shadow: 0 1cqh 3cqh rgb(0 0 0 / 0.6); max-width: 60%; }

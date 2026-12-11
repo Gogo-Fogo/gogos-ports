@@ -1,0 +1,83 @@
+/* Page backdrop that follows the game in the console.
+   Place .bd inside a positioned, isolated section; it fills it and sits behind the content. */
+.bd { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.bd-media {
+  position: absolute;
+  inset: 0;
+  /* feather every edge so no image border reaches the page */
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent, #000 22%, #000 68%, transparent),
+    linear-gradient(to right, transparent, #0008 8%, #000 22%, #000 78%, #0008 92%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent, #000 22%, #000 68%, transparent),
+    linear-gradient(to right, transparent, #0008 8%, #000 22%, #000 78%, #0008 92%, transparent);
+  mask-composite: intersect;
+}
+.bd-layer { position: absolute; inset: 0; opacity: 0; transition: opacity 1100ms ease; }
+.bd-layer.on { opacity: var(--bd-opacity, 0.26); }
+.bd-layer img {
+  position: absolute;
+  left: -6%;
+  top: -6%;
+  width: 112%;
+  height: 112%;
+  max-width: none;
+  object-fit: cover;
+  animation-duration: 28s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  animation-play-state: paused;
+}
+.bd-layer.on img { animation-play-state: running; }
+.bd-tex { position: absolute; inset: 0; }
+
+/* scene: a soft frame of the game drifting sideways, under a fine dot screen */
+.bd-scene .bd-layer img { transform: translateX(-2.5%); animation-name: bd-drift; }
+@keyframes bd-drift { to { transform: translateX(2.5%); } }
+.bd-scene .bd-tex {
+  background-image: radial-gradient(rgb(255 255 255 / 0.85) 0.6px, transparent 0.85px);
+  background-size: 6px 6px;
+  opacity: 0.075;
+  -webkit-mask-image: linear-gradient(#000, #0006 40%, #0006 65%, transparent);
+  mask-image: linear-gradient(#000, #0006 40%, #0006 65%, transparent);
+}
+
+/* lcd: the same frame seen through a pixel mesh, slowly closing in */
+.bd-lcd .bd-layer img { transform: scale(1); animation-name: bd-zoom; animation-duration: 36s; }
+@keyframes bd-zoom { to { transform: scale(1.08); } }
+/* the mesh only sits over the image, so the plain page around it stays clean */
+.bd-lcd .bd-tex {
+  background-image:
+    linear-gradient(90deg, rgb(0 0 0 / 0.3) 1px, transparent 1px),
+    linear-gradient(rgb(0 0 0 / 0.3) 1px, transparent 1px);
+  background-size: 3px 3px;
+  -webkit-mask-image: radial-gradient(70% 60% at 40% 45%, #000, transparent);
+  mask-image: radial-gradient(70% 60% at 40% 45%, #000, transparent);
+}
+
+/* ambient: light sampled from the top screen as it plays */
+.bd-ambient canvas {
+  position: absolute;
+  left: -10%;
+  top: -10%;
+  width: 120%;
+  height: 120%;
+  opacity: var(--bd-opacity, 0.42);
+  filter: blur(36px) saturate(1.35);
+}
+/* dot screen like the scene mode, a little stronger, with fine grain under it */
+.bd-ambient .bd-tex {
+  background-image:
+    radial-gradient(rgb(255 255 255 / 0.9) 0.65px, transparent 0.95px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .3 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 6px 6px, 180px 180px;
+  opacity: 0.19;
+  -webkit-mask-image: linear-gradient(#000, #000c 45%, #0008 70%, transparent);
+  mask-image: linear-gradient(#000, #000c 45%, #0008 70%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bd-layer img { animation: none !important; }
+}
