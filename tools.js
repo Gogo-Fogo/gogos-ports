@@ -87,6 +87,12 @@
     $("credits-block").hidden = !credits.length;
     const release = $("release-link");
     release.href = t.releaseUrl || t.projectUrl || document.querySelector(".github").href;
+    const qr = $("release-qr");
+    qr.hidden = !(t.releaseUrl && t.qr);
+    if (!qr.hidden) {
+      $("release-qr-img").src = t.qr;
+      $("release-qr-img").alt = `QR code to install ${t.title || "this tool"} with FBI`;
+    }
     if (t.releaseUrl) {
       $("release-label").textContent = "Download on GitHub";
       $("release-status").textContent = "Public build available.";

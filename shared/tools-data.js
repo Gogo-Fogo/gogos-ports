@@ -11,6 +11,7 @@ window.TOOLS = [
     tile: "assets/art/slothslot/tile.webp",
     bottom: "jpg",
     projectUrl: null,
+    qr: "assets/art/slothslot/qr-cia.png",
     status: "Working on my New 3DS XL",
     progress: "USA HOME Menu 11.17",
     intro: "Put a game card in while you’re on the HOME Menu and the game starts. No button press.",
