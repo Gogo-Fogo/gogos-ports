@@ -57,7 +57,7 @@ window.TOOLS = [
       ["Tapping another app right after inserting", "That app opens instead."],
       ["Turned off in the app", "No launch, without restarting the console."],
     ],
-    tools: ["Ghidra", "devkitARM and libctru", "makerom and bannertool", "pycgfx", "GodMode9", "Luma3DS", "New 3DS XL", "AI-assisted pipeline with Claude Code"],
+    tools: ["Ghidra", "devkitARM, libctru, citro2d and citro3d", "tex3ds, makerom and bannertool", "pycgfx", "GodMode9", "Luma3DS", "New 3DS XL", "AI-assisted pipeline with Claude Code"],
     credits: [
       ["Luma3DS", "https://github.com/LumaTeam/Luma3DS", "Applies the patch to the HOME Menu at boot."],
       ["pycgfx", "https://github.com/skyfloogle/pycgfx", "skyfloogle’s glTF to CGFX converter, used for the spinning 3D banner."],
