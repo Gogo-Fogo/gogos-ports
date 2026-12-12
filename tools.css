@@ -73,6 +73,24 @@
 .tested dd { margin: 2px 0 0; color: var(--muted); }
 .availability .release-status { margin-top: 10px; }
 
+/* the practical wins over the first version: big number, short claim */
+.details > .wins { grid-column: 1 / -1; min-width: 0; padding-top: 30px; border-top: 1px solid var(--line); }
+.wins h3 { margin: 0; font-size: 20px; }
+.wins .wins-lede { margin: 8px 0 18px; max-width: 62ch; }
+.wins ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.wins li {
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: linear-gradient(160deg, color-mix(in oklab, var(--accent) 10%, transparent), rgb(255 255 255 / .02) 55%);
+  color: var(--muted);
+  font-size: 15px;
+}
+.win-stat { display: block; color: var(--accent); font-size: clamp(28px, 2.6vw, 36px); font-weight: 800; line-height: 1; letter-spacing: -.03em; }
+.wins strong { display: block; margin: 8px 0 6px; color: var(--text); font-size: 16px; }
+@media (max-width: 1000px) { .wins ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .wins ul { grid-template-columns: 1fr; } }
+
 @media (max-width: 1000px) {
   .deck .shelf { order: -1; justify-self: center; }
 }

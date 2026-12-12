@@ -33,6 +33,15 @@ window.TOOLS = [
       "Press A to install, then restart the console.",
       "Insert a game card at the HOME Menu.",
     ],
+    // Practical wins over the first version, a replacement input module built on Rehid.
+    wins: [
+      ["0.6 s", "Starts right away", "The game starts 0.6 seconds after HOME sees the card. The first version waited for the screen to settle and could take up to ten seconds."],
+      ["616 bytes", "Tiny", "The first version replaced the system’s whole input module, 72 KB. Now it’s three small hooks inside the HOME Menu."],
+      ["Zero", "Nothing runs during your games", "The first version lived in the input driver that every game and app uses. Now nothing extra runs: the patch lives inside the HOME Menu and only does anything there."],
+      ["Any buttons", "Can’t be cancelled by accident", "Holding a button or the Circle Pad used to cancel the launch. Now it puts the cursor back on the card and starts it anyway."],
+      ["No guessing", "Reads HOME, not the screen", "The first version looked at the screen to find the card’s icon and recognised it in 184 of 225 test frames. Now it uses HOME’s own record of the card."],
+      ["One option", "Plays nice with other mods", "It no longer replaces the input module, so it doesn’t clash with Rehid or other input mods, and Luma needs only “Enable game patching”."],
+    ],
     design: [
       ["HOME Menu’s own launch", "SlothSlot doesn’t simulate a button press. It calls the routine HOME runs when you press A on the card’s icon, after HOME’s own checks that the card is ready."],
       ["Waits like you would", "It starts the game 0.6 seconds after the card is recognised, the same pause as reaching over and pressing A. Holding buttons while you insert the card doesn’t block it."],

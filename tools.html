@@ -13,12 +13,12 @@
   <link rel="stylesheet" href="shared/device.css?v=ios1">
   <link rel="stylesheet" href="shared/backdrop.css">
   <link rel="stylesheet" href="cart-hand.css?v=tools1">
-  <link rel="stylesheet" href="tools.css?v=1">
-  <script src="shared/tools-data.js?v=1" defer></script>
+  <link rel="stylesheet" href="tools.css?v=2">
+  <script src="shared/tools-data.js?v=2" defer></script>
   <script src="shared/device.js" defer></script>
   <script src="shared/backdrop.js" defer></script>
   <script src="shared/hand-audio.js?v=cards-notes" defer></script>
-  <script src="tools.js?v=1" defer></script>
+  <script src="tools.js?v=2" defer></script>
 </head>
 <body>
   <header class="hd">
@@ -64,6 +64,11 @@
           <p class="release-status" id="release-status"></p>
           <a class="release-link" id="release-link"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><use href="#github-mark"></use></svg><span id="release-label"></span></a>
         </aside>
+      </div>
+      <div class="wins" id="wins-block" hidden>
+        <h3>Why it’s built this way</h3>
+        <p class="wins-lede">The first version replaced the console’s input module. Rebuilding it as a HOME Menu patch made it faster, smaller and harder to break.</p>
+        <ul id="wins"></ul>
       </div>
       <div class="install">
         <h3>Install</h3>

@@ -71,6 +71,10 @@
     $("requirements").innerHTML = t.requirements.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
     $("install").innerHTML = t.install.map((step) => `<li>${step}</li>`).join("");
     $("tests").innerHTML = t.tests.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+    const wins = t.wins || [];
+    $("wins").innerHTML = wins.map(([stat, title, text]) =>
+      `<li><span class="win-stat">${stat}</span><strong>${title}</strong>${text}</li>`).join("");
+    $("wins-block").hidden = !wins.length;
     const design = t.design || [];
     $("design").innerHTML = design.map(([title, text]) => `<li><strong>${title}</strong>${text}</li>`).join("");
     $("design-block").hidden = !design.length;
