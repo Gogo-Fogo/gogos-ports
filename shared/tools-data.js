@@ -14,7 +14,7 @@ window.TOOLS = [
     status: "Working on my New 3DS XL",
     progress: "USA HOME Menu 11.17",
     intro: "Put a game card in while you’re on the HOME Menu and the game starts. No button press.",
-    caption: "SlothSlot’s HOME Menu banner, rendered from the build’s own model, and the app’s touch screen",
+    caption: "SlothSlot’s HOME Menu banner, rendered from the build’s own model, and the app’s touch screen in Azahar",
     captionPlatform: "Rendered",
     facts: [
       ["Runs as", "A 616-byte patch inside the HOME Menu"],
