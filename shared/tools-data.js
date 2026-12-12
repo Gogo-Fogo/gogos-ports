@@ -18,7 +18,7 @@ window.TOOLS = [
     captionPlatform: "Rendered",
     facts: [
       ["Runs as", "A 616-byte patch inside the HOME Menu"],
-      ["Background cost", "No extra process or module"],
+      ["While you play", "Doesn’t run in the background"],
       ["Install", "One CIA, then restart"],
       ["Turn off", "In the app, no restart"],
     ],
