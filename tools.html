@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gogo's Tools</title>
+  <meta name="description" content="Homebrew tools for the New Nintendo 3DS XL, from the maker of Gogo's Ports.">
+  <meta name="theme-color" content="#121315">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shared/device.css?v=ios1">
+  <link rel="stylesheet" href="shared/backdrop.css">
+  <link rel="stylesheet" href="cart-hand.css?v=tools1">
+  <link rel="stylesheet" href="tools.css?v=1">
+  <script src="shared/tools-data.js?v=1" defer></script>
+  <script src="shared/device.js" defer></script>
+  <script src="shared/backdrop.js" defer></script>
+  <script src="shared/hand-audio.js?v=cards-notes" defer></script>
+  <script src="tools.js?v=1" defer></script>
+</head>
+<body>
+  <header class="hd">
+    <a class="wm" href="tools.html">Gogo's Tools</a>
+    <nav aria-label="Site">
+      <a class="switch" href="index.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg><span>Ports</span></a>
+      <a href="https://www.tsvetanski.com/">Portfolio</a>
+      <a class="github" href="https://github.com/Gogo-Fogo">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path id="github-mark" d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg>
+        <span>GitHub</span>
+      </a>
+      <button class="sound" type="button" id="sound" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3Z"/><path class="sound-waves" d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/><path class="sound-off" d="m16 10 4 4m0-4-4 4"/></svg>
+        <span>Sound</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="Tools">
+      <div id="bd"></div>
+      <div class="stage">
+        <div id="device"></div>
+      </div>
+      <div class="deck">
+        <div class="copy" id="copy" aria-live="polite"></div>
+        <ul class="facts" id="facts"></ul>
+        <div class="shelf" id="shelf" role="group" aria-label="Tools"></div>
+      </div>
+      <a class="scroll-link" href="#details">Tool details <span aria-hidden="true">↓</span></a>
+    </section>
+
+    <section class="details" id="details" aria-labelledby="details-title">
+      <h2 id="details-title" tabindex="-1"></h2>
+      <figure class="showcase" id="showcase"></figure>
+      <div class="details-side">
+        <div class="needs">
+          <h3>What you need</h3>
+          <dl class="milestones" id="requirements"></dl>
+        </div>
+        <aside class="availability">
+          <h3>Get it</h3>
+          <p class="release-status" id="release-status"></p>
+          <a class="release-link" id="release-link"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><use href="#github-mark"></use></svg><span id="release-label"></span></a>
+        </aside>
+      </div>
+      <div class="install">
+        <h3>Install</h3>
+        <ol id="install"></ol>
+      </div>
+      <div class="tested">
+        <h3>Tested on my console</h3>
+        <dl id="tests"></dl>
+      </div>
+      <div class="design" id="design-block" hidden>
+        <h3>How it works</h3>
+        <ul id="design"></ul>
+      </div>
+      <div class="tools" id="tools-block" hidden>
+        <h3>Tools used</h3>
+        <ul id="tools"></ul>
+      </div>
+      <div class="credits" id="credits-block" hidden>
+        <h3>Credits</h3>
+        <ul id="credits"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    Made by Georgi Tsvetanski · <a href="https://www.tsvetanski.com/">tsvetanski.com</a> · <a href="index.html">Gogo's Ports</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,84 @@
+/* Gogo's Tools: what differs from the ports page (cart-hand.css). */
+
+/* quick facts under the title: what a tool costs you, at a glance */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--line);
+}
+.facts li { padding: 10px 14px; background: rgb(18 19 21 / .82); font-size: 14px; font-weight: 600; line-height: 1.3; }
+.facts span { display: block; margin-bottom: 3px; color: var(--faint); font-size: 12px; font-weight: 500; letter-spacing: .02em; }
+
+/* the shelf: HOME Menu style app tiles */
+.shelf { display: flex; flex-wrap: wrap; gap: 14px; }
+.tt {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 12px;
+  padding: 8px 16px 8px 8px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgb(0 0 0 / .26);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 220ms var(--ease-out), background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+.tt-icon { grid-row: 1 / 3; display: block; width: 56px; height: 56px; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 14px rgb(0 0 0 / .4); }
+.tt-icon img { width: 100%; height: 100%; }
+.tt-name { align-self: end; font-weight: 700; font-size: 16px; }
+.tt-kind { align-self: start; color: var(--muted); font-size: 13px; }
+/* the selected tile gets HOME's cursor: a bright frame in the tool's colour */
+.tt[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in oklab, var(--accent) 12%, rgb(0 0 0 / .3)); }
+.tt:active { transform: scale(.97); }
+@media (hover: hover) and (pointer: fine) {
+  .tt:hover { transform: translateY(-3px); background: rgb(255 255 255 / .07); }
+}
+.shelf.awaiting-deal { visibility: hidden; }
+.shelf.is-dealing .tt { animation: deal-tile 280ms var(--ease-out) backwards; animation-delay: calc(120ms + var(--deal-delay, 0ms)); }
+@keyframes deal-tile { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+.ghost.tt-icon { position: fixed; }
+
+/* details: requirements and install steps first, because that's what a tool page is for */
+.needs h3, .install h3, .tested h3 { margin: 0 0 14px; font-size: 20px; }
+.details > .install, .details > .tested { min-width: 0; padding-top: 30px; border-top: 1px solid var(--line); }
+.install ol { margin: 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 10px; }
+.install li { counter-increment: step; display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: start; color: var(--muted); }
+.install li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--accent) 20%, transparent);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 14px;
+}
+.tested dl { margin: 0; }
+.tested dl > div { display: grid; grid-template-columns: 18px 1fr; column-gap: 10px; padding: 9px 0; }
+.tested dl > div + div { border-top: 1px solid var(--line); }
+.tested dl > div::before { content: "✓"; grid-row: 1 / 3; color: var(--accent); font-weight: 800; }
+.tested dt { font-weight: 700; }
+.tested dd { margin: 2px 0 0; color: var(--muted); }
+.availability .release-status { margin-top: 10px; }
+
+@media (max-width: 1000px) {
+  .deck .shelf { order: -1; justify-self: center; }
+}
+@media (max-width: 475px) {
+  .facts li { padding: 8px 11px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shelf.is-dealing .tt { animation: none; }
+}
