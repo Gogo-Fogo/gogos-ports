@@ -10,7 +10,7 @@ window.TOOLS = [
     accent: "#7fd19b",
     tile: "assets/art/slothslot/tile.webp",
     bottom: "jpg",
-    projectUrl: null,
+    projectUrl: "https://github.com/Gogo-Fogo/SlothSlot",
     qr: "assets/art/slothslot/qr-cia.png",
     status: "Working on my New 3DS XL",
     progress: "USA HOME Menu 11.17",
