@@ -16,8 +16,10 @@ window.TOOLS = [
     status: "Working on my New 3DS XL",
     progress: "USA HOME Menu 11.17",
     intro: "Put a game card in while you’re on the HOME Menu and the game starts. No button press.",
-    caption: "SlothSlot’s HOME Menu banner, rendered from the build’s own model, and the app’s touch screen in Azahar",
-    captionPlatform: "Rendered",
+    showcase: "showcase",
+    showcaseLabel: "SlothSlot on a New 3DS XL: game cards start by themselves at the HOME Menu",
+    caption: "Inserting cards at the HOME Menu, mid-scroll too, and turning it off in the app",
+    captionPlatform: "New 3DS XL",
     facts: [
       ["Runs as", "A 616-byte patch inside the HOME Menu"],
       ["While you play", "Doesn’t run in the background"],
