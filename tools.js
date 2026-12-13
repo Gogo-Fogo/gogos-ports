@@ -60,10 +60,10 @@
 
   function showTool(t) {
     document.documentElement.style.setProperty("--accent", t.accent);
-    document.title = `${t.title} · Gogo's Tools`;
+    document.title = `${t.fullTitle || t.title} · Gogo's Tools`;
     render(t);
     tiles.forEach((b, i) => b.setAttribute("aria-pressed", String(tools[i] === t)));
-    $("details-title").textContent = t.title;
+    $("details-title").textContent = t.fullTitle || t.title;
     const media = `assets/media/${t.id}/${t.showcase || "top"}`;
     $("showcase").innerHTML = t.youtube ? `
       <iframe src="https://www.youtube-nocookie.com/embed/${t.youtube}"

@@ -4,7 +4,8 @@ window.TOOLS = [
   {
     id: "slothslot",
     title: "SlothSlot",
-    kind: "HOME Menu patch",
+    fullTitle: "SlothSlot: Autoboot cartridges",
+    kind: "Autoboot cartridges",
     platform: "Luma3DS",
     year: 2026,
     accent: "#7fd19b",
