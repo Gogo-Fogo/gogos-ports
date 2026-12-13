@@ -16,8 +16,8 @@ window.TOOLS = [
     status: "Working on my New 3DS XL",
     progress: "USA HOME Menu 11.17",
     intro: "Put a game card in while you’re on the HOME Menu and the game starts. No button press.",
-    showcase: "showcase",
-    showcaseLabel: "SlothSlot on a New 3DS XL: game cards start by themselves at the HOME Menu",
+    youtube: "8PNbD6_YziA",
+    showcaseLabel: "SlothSlot on New 3DS XL — Game Cards Start by Themselves",
     caption: "Inserting cards at the HOME Menu, mid-scroll too, and turning it off in the app",
     captionPlatform: "New 3DS XL",
     facts: [

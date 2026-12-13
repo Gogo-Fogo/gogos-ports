@@ -65,7 +65,13 @@
     tiles.forEach((b, i) => b.setAttribute("aria-pressed", String(tools[i] === t)));
     $("details-title").textContent = t.title;
     const media = `assets/media/${t.id}/${t.showcase || "top"}`;
-    $("showcase").innerHTML = `
+    $("showcase").innerHTML = t.youtube ? `
+      <iframe src="https://www.youtube-nocookie.com/embed/${t.youtube}"
+        title="${t.showcaseLabel || t.title}" loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+      <figcaption><a href="https://www.youtube.com/watch?v=${t.youtube}">Watch on YouTube</a>
+        <span class="capture-platform">${t.captionPlatform}</span></figcaption>` : `
       <video src="${media}.mp4" poster="${media}.jpg" preload="none" controls loop muted playsinline aria-label="${t.showcaseLabel || `${t.title} on the HOME Menu`}"></video>
       <figcaption><span>${t.caption}</span><span class="capture-platform">${t.captionPlatform}</span></figcaption>`;
     $("requirements").innerHTML = t.requirements.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
