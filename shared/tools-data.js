@@ -11,6 +11,7 @@ window.TOOLS = [
     tile: "assets/art/slothslot/tile.webp",
     bottom: "jpg",
     projectUrl: "https://github.com/Gogo-Fogo/SlothSlot",
+    releaseUrl: "https://github.com/Gogo-Fogo/SlothSlot/releases/latest",
     qr: "assets/art/slothslot/qr-cia.png",
     status: "Working on my New 3DS XL",
     progress: "USA HOME Menu 11.17",
