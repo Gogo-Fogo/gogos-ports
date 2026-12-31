@@ -269,6 +269,8 @@ button { font: inherit; color: inherit; }
   .hd nav { gap: 10px; font-size: 13px; }
   .hd nav a { padding-block: 10px; white-space: nowrap; }
   .wm { font-size: 16px; }
+  /* icon only, so the header fits; the label stays for screen readers */
+  .sound span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .hero { gap: 18px; }
   .deck { width: min(100%, 326px); }
   #device { width: min(calc(100vw - 2 * var(--gut)), 326px); }

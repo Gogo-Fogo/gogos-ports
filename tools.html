@@ -11,14 +11,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="shared/device.css?v=ios1">
+  <link rel="stylesheet" href="shared/art.css">
+  <link rel="stylesheet" href="shared/cards.css?v=ios1">
   <link rel="stylesheet" href="shared/backdrop.css">
-  <link rel="stylesheet" href="cart-hand.css?v=tools1">
-  <link rel="stylesheet" href="tools.css?v=3">
-  <script src="shared/tools-data.js?v=13" defer></script>
-  <script src="shared/device.js?v=2" defer></script>
+  <link rel="stylesheet" href="cart-hand.css?v=tools2">
+  <link rel="stylesheet" href="tools.css?v=4">
+  <script src="shared/tools-data.js?v=14" defer></script>
+  <script src="shared/device.js?v=3" defer></script>
+  <script src="shared/art.js" defer></script>
+  <script src="shared/cards.js?v=tools1" defer></script>
   <script src="shared/backdrop.js" defer></script>
   <script src="shared/hand-audio.js?v=cards-notes" defer></script>
-  <script src="tools.js?v=7" defer></script>
+  <script src="tools.js?v=8" defer></script>
 </head>
 <body>
   <header class="hd">
@@ -45,14 +49,14 @@
       </div>
       <div class="deck">
         <div class="copy" id="copy" aria-live="polite"></div>
-        <ul class="facts" id="facts"></ul>
-        <div class="shelf" id="shelf" role="group" aria-label="Tools"></div>
+        <div class="hand" id="hand" role="group" aria-label="Tool cartridges"></div>
       </div>
       <a class="scroll-link" href="#details">Tool details <span aria-hidden="true">↓</span></a>
     </section>
 
     <section class="details" id="details" aria-labelledby="details-title">
       <h2 id="details-title" tabindex="-1"></h2>
+      <ul class="facts" id="facts"></ul>
       <figure class="showcase" id="showcase"></figure>
       <div class="details-side">
         <div class="needs">
@@ -76,7 +80,7 @@
         <ol id="install"></ol>
       </div>
       <div class="tested">
-        <h3>Tested on my console</h3>
+        <h3 id="tests-title"></h3>
         <dl id="tests"></dl>
       </div>
       <div class="design" id="design-block" hidden>

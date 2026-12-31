@@ -77,8 +77,8 @@ window.TOOLS = [
     year: 2026,
     accent: "#e8bc77",
     tile: "assets/art/stillplays/tile.webp",
-    character: "assets/art/stillplays/tile.webp",
-    still: true,
+    label: "assets/art/stillplays/cart.webp",
+    bottom: "jpg",
     releaseUrl: "https://github.com/Gogo-Fogo/gogos-ports/releases/tag/stillplays-v0.2.0",
     releaseStatus: "Public hardware-test preview.",
     qr: "assets/art/stillplays/qr-cia.png",
@@ -86,8 +86,8 @@ window.TOOLS = [
     progress: "USA HOME Menu 11.17",
     intro: "Give the games on your 3DS HOME Menu the feel of a cartridge collection. Choose the spinning cartridge, tile icon, and banner sound for each title.",
     showcaseLabel: "StillPlays Game Boy Advance cartridge banner",
-    caption: "The 3D cartridge model used by the HOME Menu banner",
-    captionPlatform: "Banner preview",
+    caption: "The spinning cartridge a game gets on the HOME Menu",
+    captionPlatform: "Rendered on PC",
     facts: [
       ["Installed titles", "3DS games, GBA titles, and DS forwarders"],
       ["3DS-format titles", "Cartridge banner, banner sound, and tile icons"],
@@ -100,7 +100,7 @@ window.TOOLS = [
       ["Custom firmware", "Luma3DS. Turn on Enable game patching if you want to replace banners or sounds."],
     ],
     install: [
-      "In FBI, choose Remote Install → Scan QR Code and scan the CIA QR below.",
+      "In FBI, choose Remote Install → Scan QR Code and scan the QR code on this page.",
       "Launch StillPlays. For banners and sound, press SELECT and then A to install the HOME patch.",
       "Select a game. Use X and Y to choose the banner and sound, then press A.",
       "For a tile icon, copy a PNG to /3ds/StillPlays/icons/TITLEID.png and press Right in the editor. Use the ID shown on the bottom screen.",
@@ -112,9 +112,10 @@ window.TOOLS = [
       ["Tile icon", "StillPlays saves the existing icon before editing the HOME cache. If HOME rebuilds the cache, reapply the PNG."],
       ["DS forwarders", "3DS-format forwarders support all three options. Native DSiWare-format forwarders have tile icon controls."],
     ],
+    testsTitle: "Testing",
     tests: [
       ["Package and icon formats", "Checked on PC, including both 3DS icon sizes and static and animated DS tile data."],
-      ["Original and New 3DS", "Pending console testing."],
+      ["Original and New 3DS", "Pending console testing.", true],
     ],
     tools: ["devkitARM", "libctru", "makerom", "bannertool", "pycgfx"],
     credits: [
