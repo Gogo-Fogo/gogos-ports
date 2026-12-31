@@ -71,7 +71,9 @@
         referrerpolicy="strict-origin-when-cross-origin"
         allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
       <figcaption><a href="https://www.youtube.com/watch?v=${t.youtube}">Watch on YouTube</a>
-        <span class="capture-platform">${t.captionPlatform}</span></figcaption>` : `
+        <span class="capture-platform">${t.captionPlatform}</span></figcaption>` : t.still ? `
+      <img src="${media}.jpg" alt="${t.showcaseLabel || t.title}" loading="lazy">
+      <figcaption><span>${t.caption}</span><span class="capture-platform">${t.captionPlatform}</span></figcaption>` : `
       <video src="${media}.mp4" poster="${media}.jpg" preload="none" controls loop muted playsinline aria-label="${t.showcaseLabel || `${t.title} on the HOME Menu`}"></video>
       <figcaption><span>${t.caption}</span><span class="capture-platform">${t.captionPlatform}</span></figcaption>`;
     $("requirements").innerHTML = t.requirements.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
@@ -101,7 +103,7 @@
     }
     if (t.releaseUrl) {
       $("release-label").textContent = "Download on GitHub";
-      $("release-status").textContent = "Public build available.";
+      $("release-status").textContent = t.releaseStatus || "Public build available.";
     } else if (t.projectUrl) {
       $("release-label").textContent = "Follow on GitHub";
       $("release-status").textContent = "No public build yet.";

@@ -44,7 +44,7 @@
         card.innerHTML = `${port.character ? `<img src="${port.character}" alt="">` : ""}<span>${port.title}</span>`;
       }
       for (const v of [tv, bv]) { v.pause(); v.removeAttribute("src"); v.load(); }
-      if (reduce) return;
+      if (reduce || port.still) return;
       tv.src = media(id, "top", "mp4");
       if (port.bottom === "mp4") bv.src = media(id, "bottom", "mp4");
       const mine = token;
