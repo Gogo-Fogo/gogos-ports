@@ -237,6 +237,19 @@ button { font: inherit; color: inherit; }
 .release-link svg { width: 16px; height: 16px; flex: none; }
 .release-link:hover { background: #fff; }
 
+.more {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: clamp(40px, 7vw, 88px) var(--gut);
+  border-top: 1px solid var(--line);
+}
+.more h2 { margin: 0; font-size: clamp(28px, 3vw, 40px); line-height: 1.05; font-weight: 800; letter-spacing: -.035em; }
+.more p { max-width: 62ch; margin: 10px 0 0; color: var(--muted); }
+.more-video { max-width: 820px; margin: 22px 0 0; }
+.more-video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 14px; background: #000; }
+.more-video figcaption { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; color: var(--muted); font-size: 14px; }
+.more-video figcaption a { color: var(--text); text-underline-offset: .14em; }
+
 .site-foot {
   padding: 22px var(--gut);
   border-top: 1px solid var(--line);
