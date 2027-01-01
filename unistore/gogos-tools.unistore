@@ -8,7 +8,7 @@
     "sheet": "gogos-tools.t3x",
     "sheetURL": "https://gogo-fogo.github.io/gogos-ports/unistore/gogos-tools.t3x",
     "version": 3,
-    "revision": 1
+    "revision": 2
   },
   "storeContent": [
     {
@@ -16,21 +16,21 @@
         "title": "StillPlays",
         "author": "Gogo",
         "description": "Edit HOME Menu cartridge banners, sounds and tiles. USA HOME Menu hardware preview.",
-        "version": "v0.3.3",
-        "last_updated": "2027-01-01 at 01:58 (UTC)",
+        "version": "v0.3.4",
+        "last_updated": "2027-01-01 at 02:08 (UTC)",
         "console": ["3DS"],
         "category": ["utility"],
         "title_ids": [1005473],
         "icon_index": 0,
         "sheet_index": 0,
         "preinstall_message": "Hardware preview for USA HOME Menu v30720. Install over your existing copy and open StillPlays once to refresh older banners.",
-        "releasenotes": "0.3.3 uses a static HOME banner for the app, fixes the silent audio load and improves older banner recovery. Hardware testing is pending."
+        "releasenotes": "0.3.4 restores the spinning HOME banner with a smaller model using SlothSlot's texture and animation setup. Hardware testing is pending."
       },
       "StillPlays.cia": {
         "script": [
           {
             "type": "downloadFile",
-            "file": "https://github.com/Gogo-Fogo/gogos-ports/releases/download/stillplays-v0.3.3/StillPlays.cia",
+            "file": "https://github.com/Gogo-Fogo/gogos-ports/releases/download/stillplays-v0.3.4/StillPlays.cia",
             "output": "/StillPlays.cia"
           },
           { "type": "installCia", "file": "/StillPlays.cia" },
