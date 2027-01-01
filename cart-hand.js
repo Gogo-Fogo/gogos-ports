@@ -85,7 +85,10 @@
     $("details-title").textContent = `${port.title} on 3DS`;
     const media = `assets/media/${port.id}/top`;
     const videoId = port.details.youtube;
-    $("showcase").innerHTML = videoId ? `
+    $("showcase").innerHTML = port.details.trailer ? `
+      <video class="showcase-trailer" src="${port.details.trailer}" poster="${port.card}"
+        preload="none" controls playsinline aria-label="${port.details.showcase} trailer"></video>
+      <figcaption><span>${port.details.showcase}</span></figcaption>` : videoId ? `
       <iframe src="https://www.youtube-nocookie.com/embed/${videoId}"
         title="${port.details.showcase}" loading="lazy"
         referrerpolicy="strict-origin-when-cross-origin"

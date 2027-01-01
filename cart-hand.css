@@ -196,6 +196,7 @@ button { font: inherit; color: inherit; }
   object-fit: contain;
 }
 .showcase iframe { aspect-ratio: 16 / 9; min-height: 200px; }
+.showcase .showcase-trailer { aspect-ratio: 16 / 9; }
 .showcase figcaption a { color: var(--text); text-underline-offset: .14em; }
 .showcase figcaption { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; color: var(--muted); font-size: 14px; }
 .capture-platform { flex: none; }

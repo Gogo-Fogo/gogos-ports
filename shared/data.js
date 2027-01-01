@@ -75,7 +75,7 @@ window.PORTS = [
         ["Neighbours from Hell PSP", "https://github.com/dntrnk/Neighbours-from-Hell-PSP", "dntrnk’s PSP recreation, used as a lead. No code or assets are shared."],
         ["NFH Archiver", "https://github.com/darkn-ess/NFH-archiver", "darkn-ess’s tool for the game’s .bnd archives."],
       ],
-      youtube: "M2wVoIMbH0w",
+      trailer: "assets/media/neighbours/trailer-v011.mp4",
       showcase: "Neighbours from Hell on New 3DS XL",
       milestones: [
         ["First episode", "All four pranks landed in one Azahar run. After reloading the save, TV Afternoon was still unlocked."],
