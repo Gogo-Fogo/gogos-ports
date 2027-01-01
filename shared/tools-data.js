@@ -82,7 +82,6 @@ window.TOOLS = [
     releaseUrl: "https://github.com/Gogo-Fogo/gogos-ports/releases/tag/stillplays-v0.3.4",
     releaseStatus: "Public hardware-test preview.",
     qr: "assets/art/stillplays/qr-cia-v0.3.4.png",
-    storeQr: "assets/art/stillplays/qr-unistore.png",
     status: "Editor preview v0.3.4",
     progress: "USA HOME Menu 11.17",
     intro: "Give the games on your 3DS HOME Menu the feel of a cartridge collection. Choose the spinning cartridge, tile icon, and banner sound for each title.",
@@ -93,7 +92,7 @@ window.TOOLS = [
       ["Installed titles", "3DS games, GBA titles, and DS forwarders"],
       ["3DS-format titles", "Cartridge banner, banner sound, and tile icons"],
       ["Native DS forwarders", "Custom tile icons"],
-      ["Installation", "FBI or Universal-Updater"],
+      ["Installation", "One CIA with FBI"],
     ],
     requirements: [
       ["Console", "Targets both original and New 3DS models. Console verification is pending."],
@@ -101,7 +100,7 @@ window.TOOLS = [
       ["Custom firmware", "Luma3DS. Turn on Enable game patching if you want to replace banners or sounds."],
     ],
     install: [
-      "Scan the FBI QR to install directly or add Gogo’s Tools using the Universal-Updater QR. Install StillPlays.cia over an existing copy.",
+      "Install StillPlays.cia with FBI (scan the QR code or install from SD). To update, install it over your existing copy.",
       "Open StillPlays once after updating to refresh older custom banners.",
       "Choose a game with the D-pad or stylus. Pick its banner, sound and tile, then press Y to apply. If a banner or sound needs the HOME patch, StillPlays offers to install it.",
       "Press X to restart. To restore a game’s original look, set all three options to Original and apply again.",
