@@ -75,5 +75,6 @@
 }
 
 .availability .qr { margin: 16px 0 0; display: flex; align-items: center; gap: 12px; }
+.availability .qr[hidden] { display: none; }
 .availability .qr img { width: 120px; height: 120px; border-radius: 8px; image-rendering: pixelated; flex: none; }
 .availability .qr figcaption { font-size: 13px; opacity: .75; }

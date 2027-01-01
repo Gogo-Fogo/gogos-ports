@@ -116,6 +116,9 @@
       $("release-qr-img").src = t.qr;
       $("release-qr-img").alt = `QR code to install ${t.title || "this tool"} with FBI`;
     }
+    const storeQr = $("store-qr");
+    storeQr.hidden = !t.storeQr;
+    if (t.storeQr) $("store-qr-img").src = t.storeQr;
     if (t.releaseUrl) {
       $("release-label").textContent = "Download on GitHub";
       $("release-status").textContent = t.releaseStatus || "Public build available.";
