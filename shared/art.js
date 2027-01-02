@@ -6,6 +6,7 @@ window.PortArt = {
       : `<span class="pa-type">${p.title}</span>`;
     if (p.id === "patapon") return `<span class="pa pa-black">${mark}</span>`;
     if (p.id === "naruto") return `<span class="pa pa-naruto"><img class="pa-char" src="${p.character}" alt="">${mark}</span>`;
+    if (p.id === "impact") return `<span class="pa pa-impact" style="background-image:url('${p.backdrop}')"></span>`;
     return `<span class="pa pa-${p.id}" style="background-image:url('${p.backdrop}')">${mark}</span>`;
   },
 };

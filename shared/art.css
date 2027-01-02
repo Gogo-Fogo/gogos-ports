@@ -16,6 +16,8 @@
 .pa-neighbours { background-position: 72% 30%; }
 .pa-neighbours .pa-logo { max-height: 60%; }
 .pa-spore { background-position: 55% 50%; }
+.pa-impact { background-position: 50% 48%; }
+.pa-impact::after { background: linear-gradient(180deg, transparent 60%, rgb(0 0 0 / 0.25)); }
 .pa-naruto { background: radial-gradient(90% 90% at 80% 15%, #ff8a4c, #7a2410 55%, #2a0c07 100%); place-items: end start; }
 .pa-char { position: absolute; right: -8%; bottom: -14%; height: 112%; width: auto; max-width: none; }
 .pa-type { position: relative; z-index: 1; margin: 0 0 7cqh 7cqw; font-weight: 800; font-size: 13cqh; line-height: 0.95; color: #fff; text-shadow: 0 1cqh 3cqh rgb(0 0 0 / 0.6); max-width: 60%; }

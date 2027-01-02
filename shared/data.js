@@ -141,6 +141,51 @@ window.PORTS = [
     },
   },
   {
+    id: "impact",
+    projectUrl: "https://github.com/Gogo-Fogo/UltimateNinjaImpact-3DS-Updates",
+    scene: "assets/art/impact/scene.webp",
+    title: "Ultimate Ninja Impact",
+    subtitle: "Naruto Shippuden: Ultimate Ninja Impact",
+    from: "PSP",
+    year: 2011,
+    logo: null,
+    tagline: ["3D ninja battles, statically recompiled.", "One CIA for both Original and New 3DS XL."],
+    status: "Mission 1 combat running in Azahar",
+    progress: "Native PICA200 · New & Old 3DS",
+    accent: "#ff7b29",
+    backdrop: "assets/art/impact/hero.webp",
+    card: "assets/media/impact/top.jpg",
+    poster: null,
+    bottom: null,
+    caption: "Mission 1 live 3D combat on the native PICA200 renderer, recorded in Azahar",
+    how: "Statically recompiles the PSP Allegrex MIPS and VFPU binary to ARM11 C with a direct citro3d PICA200 renderer and NDSP audio.",
+    need: "Your own US UMD dump (ULUS-10582)",
+    details: {
+      intro: "A native Nintendo 3DS port of Naruto Shippuden: Ultimate Ninja Impact (PSP), built by static recompilation—not emulation. One universal CIA targets both New 3DS XL and Original 3DS XL.",
+      design: [
+        ["Recompiled, not emulated", "sp00nznet/psprecomp translates all 30,698 PSP Allegrex MIPS and VFPU functions ahead of time into native ARM11 C, fitting both the Original 3DS’s 80 MB mode and the New 3DS’s 178 MB mode in a single 9.3 MB compressed CIA."],
+        ["Direct PICA200 GE renderer", "PSP Graphics Engine display lists feed straight into citro3d with 8-bone skinning, backface culling, hardware 1/w perspective-correct texturing, D24 coplanar terrain-splat depth tie-breaking, draw batching, and a Morton-tiled texture cache."],
+        ["Dual-eye stereoscopic 3D", "Left and right eyes replay the same PICA200 command stream with projection-aware off-axis disparity while keeping the 2D HUD locked at screen depth, and switch cleanly to mono when the 3D slider is down."],
+        ["Cross-model wireless & zero runtime decryption", "INSDIR PGD archives are pre-decrypted once during local BYO-ISO prep (so the 3DS binary needs zero runtime AES), and the PSP Ad-Hoc stack bridges onto libctru nwm::UDS for New 3DS XL ↔ Original 3DS XL Tag Mission play."],
+      ],
+      tools: ["sp00nznet/psprecomp (Allegrex MIPS + VFPU to C)", "devkitARM, libctru and citro3d", "picasso and tex3ds", "makerom and bannertool", "Ghidra", "Azahar, New 3DS XL and Original 3DS XL", "AI-assisted pipeline"],
+      credits: [
+        ["psprecomp", "https://github.com/sp00nznet/psprecomp", "sp00nznet’s MIT PSP static recompiler foundation."],
+        ["FFmpeg ATRAC3/ATRAC3plus", "https://ffmpeg.org/", "Standalone LGPL-2.1 ATRAC3/ATRAC3+ audio decoder for BGM and voiced cutscenes."],
+      ],
+      showcase: "Mission 1 in Konoha — PICA200 renderer in Azahar",
+      milestones: [
+        ["Mission 1 playable on both models", "Scripted runs pass from boot through Ultimate Road, Character Select, and live 3D Mission 1 combat in both New 3DS (178 MB) and Original 3DS (80 MB) modes in Azahar with zero bad memory accesses or GPU drops."],
+        ["Clean PICA200 ground & cel outlines", "GE culling, clip-space 1/w perspective, and coplanar D24 depth tie-breaking keep Naruto’s cel outlines and Konoha’s layered grass/dirt terrain clean."],
+      ],
+      next: "Real-hardware New 3DS XL and Original 3DS XL performance, audio, stereoscopic 3D, and two-console UDS wireless Tag Mission testing—followed by an optional 1v1 PvP mode.",
+    },
+  },
+];
+
+// Hidden ports (kept out of the active showcase hand; assets remain in place).
+window.HIDDEN_PORTS = [
+  {
     id: "naruto",
     projectUrl: "https://github.com/Gogo-Fogo/NA2-Evolution-3DS-Updates",
     scene: "assets/art/naruto/scene.webp",
