@@ -125,6 +125,32 @@
       releaseLabel.textContent = "Follow Gogo-Fogo on GitHub";
       $("release-status").textContent = "Public project page pending.";
     }
+    const relatedSection = $("related-project");
+    const related = port.details.related;
+    if (relatedSection) {
+      relatedSection.hidden = !related;
+      if (related) {
+        $("more-title").textContent = related.title;
+        $("more-body").textContent = related.body;
+        $("more-media").innerHTML = related.youtube ? `
+          <iframe src="https://www.youtube-nocookie.com/embed/${related.youtube}"
+            title="${related.videoTitle}" loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+          <figcaption>
+            <a href="https://www.youtube.com/watch?v=${related.youtube}">Watch on YouTube</a>
+            <a href="${related.projectUrl}">Project page</a>
+          </figcaption>` : `
+          <video src="${related.video}" poster="${related.poster}" preload="none" controls playsinline
+            aria-label="${related.videoTitle}"></video>
+          <figcaption>
+            <span>${related.caption || related.videoTitle}</span>
+            <a href="${related.projectUrl}">Project page</a>
+          </figcaption>`;
+      } else {
+        $("more-media").innerHTML = "";
+      }
+    }
     audio.select(port);
   }
 
